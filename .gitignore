@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+*.cover
+
+# Local caches and temp outputs
+backend/.cache/
+backend/tests/.tmp/
+backend/tests/.ab_eval_logs/
+backend/.claude/
+chroma_db/
+output/
+test_reports/
+backend/nul
+
+# Distribution
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Environment
+.env
+.env.local
+
+# Uploads & data
+uploads/
+*.db
+*.sqlite3
+*.db-journal
+*.db-wal
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Local clone of Open-NotebookLM (do not publish from this repo)
+Open-NotebookLM/

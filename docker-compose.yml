@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:15-alpine
+    container_name: sqlbot-postgres
+    environment:
+      POSTGRES_USER: sqlbot
+      POSTGRES_PASSWORD: sqlbot_password
+      POSTGRES_DB: sqlbot_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sqlbot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI 应用
+  app:
+    build: .
+    container_name: sqlbot-app
+    environment:
+      DATABASE_URL: postgresql://sqlbot:sqlbot_password@postgres:5432/sqlbot_db
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: gpt-4
+      SECRET_KEY: your-secret-key-change-in-production
+      DEBUG: "True"
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./backend:/app/backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  postgres_data:
